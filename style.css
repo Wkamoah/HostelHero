@@ -1,0 +1,585 @@
+/* General Styling */
+:root {
+    --primary-color: #4CAF50; /* A fresh green */
+    --secondary-color: #FFC107; /* A warm yellow/orange for accents */
+    --text-color: #333;
+    --light-gray: #f4f4f4;
+    --dark-gray: #555;
+    --white: #fff;
+    --border-radius: 8px;
+    --box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    --transition-speed: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--light-gray);
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+section {
+    padding: 80px 0;
+    text-align: center;
+}
+
+h1, h2, h3 {
+    color: var(--dark-gray);
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: 3em;
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2.5em;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+h3 {
+    font-size: 1.8em;
+    font-weight: 600;
+}
+
+p {
+    margin-bottom: 20px;
+    font-weight: 300;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #388e3c; /* Darker shade of primary */
+    transform: translateY(-2px);
+}
+
+.icon {
+    margin-right: 8px;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Header & Navigation */
+header {
+    background-color: var(--white);
+    box-shadow: var(--box-shadow);
+    padding: 15px 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .logo {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+}
+
+nav ul li {
+    margin-left: 30px;
+}
+
+nav ul li a {
+    color: var(--dark-gray);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color var(--transition-speed);
+}
+
+nav ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(to right, #e0f2f7, #c8e6c9); /* Soft gradient background */
+    padding: 100px 0;
+    display: flex;
+    align-items: center;
+    min-height: 70vh; /* Make hero section taller */
+}
+
+.hero-section .container {
+    display: flex;
+    flex-wrap: wrap; /* Allow wrapping on smaller screens */
+    justify-content: center;
+    align-items: center;
+    text-align: left;
+}
+
+.hero-content {
+    flex: 1;
+    min-width: 300px;
+    padding-right: 40px;
+}
+
+.hero-content h1 {
+    font-size: 3.5em;
+    color: var(--primary-color);
+    line-height: 1.1;
+}
+.hero-content h2 {
+    font-size: 1.8em;
+    color: var(--dark-gray);
+    margin-top: 10px;
+    margin-bottom: 20px;
+    font-weight: 400;
+}
+
+.hero-content p {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: var(--dark-gray);
+}
+
+.hero-image {
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+}
+
+/* Services Section */
+.services-section {
+    background-color: var(--white);
+    padding: 80px 0;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.service-card {
+    background-color: var(--light-gray);
+    padding: 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: left;
+    transition: transform var(--transition-speed);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* Pushes tagline/highlight to bottom */
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card.featured {
+    background-color: var(--primary-color);
+    color: var(--white);
+    transform: scale(1.03); /* Make it stand out more */
+}
+.service-card.featured h3,
+.service-card.featured p,
+.service-card.featured li,
+.service-card.featured .icon {
+    color: var(--white);
+}
+
+.service-card ul {
+    list-style: none;
+    margin-top: 15px;
+    margin-bottom: 20px;
+}
+
+.service-card ul li {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+}
+
+.service-card .tagline {
+    font-style: italic;
+    color: var(--dark-gray);
+    font-size: 0.9em;
+    margin-top: auto; /* Push to bottom */
+}
+.service-card.featured .tagline {
+    color: var(--white);
+}
+
+.highlight {
+    background-color: var(--secondary-color);
+    color: var(--dark-gray);
+    padding: 15px;
+    border-radius: var(--border-radius);
+    margin-top: 20px;
+    font-weight: 600;
+}
+.highlight p {
+    margin-bottom: 5px;
+}
+.highlight .small-print {
+    font-size: 0.8em;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+
+.what-not-to-do {
+    background-color: #e8f5e9; /* Lighter green background */
+    padding: 40px;
+    border-radius: var(--border-radius);
+    margin-top: 60px;
+    box-shadow: var(--box-shadow);
+}
+
+.what-not-to-do h3 {
+    color: var(--primary-color);
+    margin-bottom: 30px;
+}
+
+.not-to-do-items p {
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    color: var(--dark-gray);
+}
+.not-to-do-items .icon {
+    font-size: 1.3em;
+}
+.not-to-do-items p .icon {
+    margin-right: 15px;
+    flex-shrink: 0; /* Prevent icon from shrinking */
+}
+.not-to-do-items p span {
+    color: var(--primary-color);
+}
+.not-to-do-items p .icon.error { /* For the X mark */
+    color: #e57373; /* Red color for X */
+}
+
+
+/* About Section */
+.about-section {
+    background-color: var(--light-gray);
+    padding: 80px 0;
+}
+
+.about-content {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    text-align: left;
+    margin-top: 40px;
+}
+
+.about-content p {
+    flex: 2;
+    min-width: 300px;
+    max-width: 600px;
+    color: var(--dark-gray);
+    font-size: 1.1em;
+}
+
+/* New styles for the image wrapper to maintain aspect ratio */
+.about-image-wrapper {
+    flex: 1;
+    min-width: 250px; /* Minimum size for the image */
+    max-width: 300px; /* Maximum size for the image */
+    width: 100%; /* Take full width of its flex item */
+    padding-bottom: 100%; /* This creates the square aspect ratio (100% of its width) */
+    position: relative; /* Needed for absolute positioning of the image */
+    border-radius: 50%; /* Apply border-radius to the wrapper */
+    box-shadow: var(--box-shadow); /* Apply shadow to the wrapper */
+    overflow: hidden; /* Hide any overflow if image is slightly off */
+}
+
+.about-image {
+    position: absolute; /* Position image inside the wrapper */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensure image covers the entire square area */
+    /* border-radius: 50%; -- NO LONGER NEEDED HERE, applied to wrapper */
+    /* box-shadow: var(--box-shadow); -- NO LONGER NEEDED HERE, applied to wrapper */
+}
+
+/* Booking Section */
+.booking-section {
+    background-color: var(--white);
+    padding: 80px 0;
+}
+
+.booking-form {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 40px;
+    background-color: var(--light-gray);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-gray);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="date"],
+.form-group input[type="time"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-group input[type="checkbox"] {
+    margin-right: 10px;
+}
+
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+}
+.checkbox-group label {
+    margin-bottom: 0; /* Override default label margin for inline checkboxes */
+}
+
+.booking-form button {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1em;
+}
+
+.formspree-note {
+    font-size: 0.8em;
+    color: var(--dark-gray);
+    margin-top: 20px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--dark-gray);
+    color: var(--white);
+    padding: 30px 0;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+footer p {
+    margin-bottom: 5px;
+}
+
+/* Language Selector Styling */
+#language-selector {
+    margin-left: 20px; /* Adjust spacing from nav items */
+}
+
+#language-switcher {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: var(--light-gray);
+    font-size: 0.9em;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark-gray);
+    transition: all var(--transition-speed);
+}
+
+#language-switcher:hover {
+    border-color: var(--primary-color);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+/* RTL (Right-to-Left) Support for Arabic */
+body.rtl {
+    direction: rtl;
+    text-align: right;
+}
+
+body.rtl .container {
+    /* Adjust container padding or alignment if needed for RTL */
+}
+
+body.rtl nav ul {
+    /* For nav items, if they are float: left, they might need adjustment */
+    /* If using flexbox (as in current CSS), justify-content: flex-end might be needed */
+    flex-direction: row-reverse; /* Reverses order of nav items */
+}
+
+body.rtl nav ul li {
+    margin-left: 0;
+    margin-right: 30px; /* Adjust spacing for RTL */
+}
+
+body.rtl #language-selector {
+    margin-left: 0;
+    margin-right: 20px; /* Adjust spacing for RTL */
+}
+
+body.rtl .hero-section .container,
+body.rtl .about-content {
+    flex-direction: row-reverse; /* Reverse layout for hero and about sections */
+    text-align: right;
+}
+
+body.rtl .hero-content {
+    padding-right: 0;
+    padding-left: 40px; /* Adjust padding for RTL */
+}
+
+body.rtl .service-card,
+body.rtl .what-not-to-do,
+body.rtl .booking-form {
+    text-align: right; /* Ensure content inside these blocks is right-aligned */
+}
+
+body.rtl .service-card ul li,
+body.rtl .not-to-do-items p,
+body.rtl .checkbox-group {
+    flex-direction: row-reverse; /* Reverse icon and text direction */
+}
+
+body.rtl .icon {
+    margin-right: 0;
+    margin-left: 8px; /* Adjust icon spacing for RTL */
+}
+body.rtl .not-to-do-items p .icon {
+    margin-right: 0;
+    margin-left: 15px; /* Adjust icon spacing for RTL */
+}
+body.rtl .checkbox-group input {
+    margin-right: 0;
+    margin-left: 10px; /* Adjust checkbox spacing for RTL */
+}
+
+/* Ensure price remains LTR for numbers */
+body.rtl .service-card .price {
+    direction: ltr;
+    unicode-bidi: isolate; /* Ensures numbers are rendered LTR within RTL context */
+    text-align: right; /* Keeps the number block aligned right */
+    display: inline-block; /* Helps with text alignment */
+    width: 100%; /* Ensures it takes full width for alignment */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5em;
+    }
+    h2 {
+        font-size: 2em;
+    }
+    .hero-section .container {
+        text-align: center;
+    }
+    .hero-content {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+    nav ul {
+        display: none; /* Hide navigation on small screens for simplicity */
+    }
+    header nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+    /* Adjust about-image-wrapper for mobile */
+    .about-image-wrapper {
+        min-width: 200px; /* Smaller minimum size for mobile */
+        max-width: 250px; /* Smaller maximum size for mobile */
+        margin: 30px auto 0; /* Center it and add top margin */
+    }
+    .not-to-do-items p {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .not-to-do-items p .icon {
+        margin-bottom: 10px;
+    }
+    #language-selector {
+        margin-left: 0; /* Remove left margin on mobile */
+        margin-top: 15px; /* Add some top margin for spacing */
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2em;
+    }
+    h2 {
+        font-size: 1.8em;
+    }
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9em;
+    }
+}
